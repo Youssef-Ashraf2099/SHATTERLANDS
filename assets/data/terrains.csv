@@ -1,0 +1,7 @@
+code,name,grainMod,ironMod,influenceMod,defenseBonus
+0,Plains,3,0,0,0
+1,Forest,1,1,0,5
+2,Hills,0,3,0,10
+3,Coast,2,0,2,0
+4,Mountains,-1,4,0,20
+5,Wetlands,0,0,1,-5

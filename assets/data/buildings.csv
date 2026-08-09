@@ -1,0 +1,7 @@
+code,name,grainCost,ironCost,effectType,effectMagnitude
+1,Farm,0,5,GrainBoost,5
+2,Mine,5,0,IronBoost,5
+3,Barracks,10,15,LoyaltyBoost,10
+4,Watchtower,5,10,DefenseBoost,20
+5,Shrine,5,5,InfluenceBoost,3
+6,Market,10,10,GrainBoost,3

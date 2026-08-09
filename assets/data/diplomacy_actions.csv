@@ -1,0 +1,7 @@
+code,name,influenceCost,relationshipDelta,reputationDelta
+1,Propose Alliance,20,20,0
+2,Offer Tribute,10,10,0
+3,Demand Vassalage,40,-10,0
+4,Propose Non-Aggression Pact,15,10,0
+5,Incite Rebellion,30,-50,-15
+6,Declare War,0,-40,-10

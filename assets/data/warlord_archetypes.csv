@@ -1,0 +1,5 @@
+code,name,startingBonusType,startingBonusMagnitude,unlockCost,flavorText
+1,The Warlord,None,0,0,A pragmatic leader driven by conquest.
+2,The Reaver,LevyStrength,15,100,Fierce raiders who rely on massive levy hordes.
+3,The Diplomat,InfluenceBoost,20,150,Masters of words who bend rivals to their will.
+4,The Citadel Keeper,DefenseBoost,25,200,Defenders who construct impenetrable fortifications.

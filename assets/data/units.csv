@@ -1,0 +1,4 @@
+code,name,attack,defense,mobility,grainUpkeep,ironCost
+1,Levies,3,2,2,2,0
+2,Retinue,6,6,3,3,10
+3,Siege Engine,8,1,1,4,25
