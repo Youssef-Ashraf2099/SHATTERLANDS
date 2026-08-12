@@ -1,0 +1,34 @@
+# =====================================================================
+# Shatterlands — Test Suite Build Config
+# Included from the top-level CMakeLists.txt via add_subdirectory(tests)
+# =====================================================================
+
+include(FetchContent)
+FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.7.1)
+FetchContent_MakeAvailable(Catch2)
+
+add_executable(ShatterlandsTests
+    test_milestone1_foundations.cpp
+    test_milestone2_game_logic.cpp
+)
+
+# ShatterlandsCore brings the "src" include directory with it (PUBLIC in the
+# top-level CMakeLists.txt), so headers like "engine/world/Province.hpp"
+# resolve here without repeating the include path.
+target_link_libraries(ShatterlandsTests PRIVATE ShatterlandsCore Catch2::Catch2WithMain)
+
+# The diplomacy tests load assets/data/diplomacy_actions.csv by relative
+# path — copy assets next to the test binary the same way the main game does,
+# or those tests will fail with "file not found" that has nothing to do with
+# your actual code.
+add_custom_command(TARGET ShatterlandsTests POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:ShatterlandsTests>/assets
+)
+
+# Registers every TEST_CASE as an individual CTest test, so `ctest` gives you
+# per-test pass/fail instead of one pass/fail for the whole binary.
+list(APPEND CMAKE_MODULE_PATH ${Catch2_SOURCE_DIR}/extras)
+include(CTest)
+include(Catch)
+catch_discover_tests(ShatterlandsTests)
